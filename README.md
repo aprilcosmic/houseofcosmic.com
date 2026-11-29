@@ -50,7 +50,7 @@ El sitio ya no lleva notas internas en el código. Lo que falta:
 - Liga al registro del lipsync.
 - Sede: en el sitio dice "por revelar" hasta tener contrato firmado.
 - Aliades y patrocinadores: la sección se quitó; se agrega cuando haya confirmados.
-- Fecha del ball sin confirmar (13 de marzo de 2027 en el sitio).
+- Fecha del ball: sábado 20 de marzo de 2027.
 
 ## Antes de lanzar
 

@@ -1,13 +1,13 @@
 // =========================================================
 // FECHA DEL BALL: se cambia aquí y en ningún otro lado.
 // POR CONFIRMAR: el 27 de marzo se descartó por Semana Santa;
-// la propuesta es el sábado 13 de marzo de 2027. La hora (9 PM, sin mostrarla en el sitio)
+// la fecha vigente es el sábado 20 de marzo de 2027. La hora (9 PM, sin mostrarla en el sitio)
 // también está por confirmar.
 // =========================================================
 var BALL = {
-  inicio: "2027-03-13T21:00:00-07:00",
-  fechaLarga: "Sábado 13 de marzo de 2027",
-  fechaCorta: "13 de marzo"
+  inicio: "2027-03-20T21:00:00-07:00",
+  fechaLarga: "Sábado 20 de marzo de 2027",
+  fechaCorta: "20 de marzo"
 };
 
 // =========================================================
