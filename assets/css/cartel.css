@@ -138,11 +138,13 @@ h3 { color: var(--p-hueso); }
 .dock-comprar { background: var(--p-rojo); color: #fff; }
 .dock-comprar:hover, .dock-comprar[aria-current="page"] { background: var(--p-guinda); color: #fff; }
 
-/* ---------- Estrellas: recortes planos ---------- */
-.c-rojo { background: var(--p-rojo); }
-.c-azul { background: var(--p-azul); }
-.c-cosmic { background: var(--p-hueso); }
-.c-tenue { opacity: .4; }
+/* ---------- Estrellas: siempre blancas ----------
+   Rojo para el título, azul para el monte, blanco para las estrellas:
+   cada tinta tiene un solo trabajo. */
+.c-rojo, .c-azul, .c-cosmic { background: #f6eee0; }
+.decor i { opacity: .9; }
+.decor i.c-tenue { opacity: .55; }
+.persona::before, .talento .persona:nth-child(2)::before, .integrantes .persona:nth-child(2n)::before { background: #f6eee0 !important; opacity: .1; }
 
 /* ---------- Portada ---------- */
 .hero { padding-bottom: 0; }
@@ -166,7 +168,7 @@ h3 { color: var(--p-hueso); }
 .reloj-num { color: var(--p-hueso); }
 .reloj-label { color: var(--p-hueso-tenue); }
 /* mesas del desierto al pie de la portada */
-.mesas { position: relative; z-index: 1; display: block; width: 100vw; margin: clamp(40px, 6vw, 72px) 0 0 calc(50% - 50vw); height: clamp(60px, 9vw, 130px); }
+.mesas { position: relative; z-index: 0; display: block; width: 100vw; margin: clamp(40px, 6vw, 72px) 0 0 calc(50% - 50vw); height: clamp(60px, 9vw, 130px); }
 
 /* ---------- Tienda ---------- */
 .paquete { background: var(--p-azul); background-image: var(--semitono); background-size: 7px 7px; border: 0; box-shadow: var(--sombra-caja); }
@@ -195,3 +197,7 @@ h3 { color: var(--p-hueso); }
 .pie { background: #1b1615 !important; background-image: none !important; color: var(--p-hueso-tenue); }
 .pie a { color: var(--p-hueso); }
 .pie-col h4 { color: #fff; }
+
+/* en la portada las estrellas van sobre el monte y debajo del texto */
+.hero .decor { z-index: 1 !important; }
+.hero > :not(.decor):not(.mesas):not(.cielo) { position: relative; z-index: 2; }
