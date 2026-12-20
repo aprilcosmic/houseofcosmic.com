@@ -33,6 +33,46 @@ var TIENDA = {
   jutonio:  { precio: "",    liga: "" }  // Playera Jutonio, Take Off to the Planet (negra o blanca)
 };
 
+// =========================================================
+// MEDICIÓN (Google Analytics 4, G-HY649L2MR5)
+// El código de GA va en el <head> de cada página. Aquí se mandan
+// los eventos de la compra:
+// - elegir_cantidad: cuando eligen de 1 a 4 boletos
+// - begin_checkout: clic en un botón de compra (sale a Mercado Pago)
+// - purchase: llegan a gracias.html de regreso de Mercado Pago
+// =========================================================
+function medir(evento, datos) {
+  try { if (typeof gtag === "function") gtag("event", evento, datos || {}); } catch (e) {}
+}
+
+(function () {
+  // Clic en comprar: se mide antes de salir a la liga de pago
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-producto]");
+    if (!b || b.getAttribute("aria-disabled") === "true" || !/^https?:/.test(b.href)) return;
+    var id = b.getAttribute("data-producto"), p = TIENDA[id] || {};
+    var n = Number(b.getAttribute("data-cantidad-elegida") || 1), precio = Number(p.precio || 0);
+    medir("begin_checkout", {
+      currency: "MXN", value: precio * n,
+      items: [{ item_id: id, item_name: b.closest("section") && b.closest("section").querySelector("h2") ? b.closest("section").querySelector("h2").textContent.trim().replace(/\.$/, "") : id, price: precio, quantity: n }],
+      transport_type: "beacon"
+    });
+  });
+
+  // Regreso de Mercado Pago a gracias.html: cuenta como compra.
+  // Mercado Pago agrega payment_id / collection_id y status a la liga de regreso.
+  if (/gracias\.html$/.test(location.pathname)) {
+    var q = new URLSearchParams(location.search);
+    var pago = q.get("payment_id") || q.get("collection_id");
+    var estado = q.get("status") || q.get("collection_status") || "";
+    if (pago && pago !== "null") {
+      medir("purchase", { transaction_id: pago, currency: "MXN", estado_pago: estado, medio: q.get("payment_type") || "" });
+    } else {
+      medir("llegada_gracias", { estado_pago: estado });
+    }
+  }
+})();
+
 (function () {
   // Precios y botones de la tienda
   var formato = function (n) { return "$" + Number(n).toLocaleString("es-MX"); };
@@ -62,9 +102,13 @@ var TIENDA = {
       var n = b.getAttribute("data-n");
       grupo.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
       boton.href = p.porCantidad[n];
+      boton.setAttribute("data-cantidad-elegida", n);
       boton.textContent = "Comprar " + n + (n === "1" ? " boleto" : " boletos") + (p.precio ? " · " + formato(p.precio * n) : "");
     };
-    grupo.querySelectorAll("button").forEach(function (b) { b.addEventListener("click", function () { elegir(b); }); });
+    grupo.querySelectorAll("button").forEach(function (b) { b.addEventListener("click", function () {
+      elegir(b);
+      medir("elegir_cantidad", { producto: grupo.getAttribute("data-cantidad"), cantidad: Number(b.getAttribute("data-n")) });
+    }); });
     elegir(grupo.querySelector('button[aria-pressed="true"]') || grupo.querySelector("button"));
   });
 
