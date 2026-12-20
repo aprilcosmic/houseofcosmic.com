@@ -20,7 +20,7 @@ var BALL = {
 var TIENDA = {
   paquete:  { precio: "",    liga: "" }, // Paquete Cosmic (boleto + playera a elegir + abanico Cosmic)
   leclair:  { precio: "",    liga: "" }, // Paquete L'éclair (boleto + playera a elegir + abanico L'éclair)
-  vaquere:  { precio: "150", liga: "", agotado: false }, // Boleto fase 1: Preventa Vaquere, primeros 15 boletos. Cuando se vendan, agotado: true
+  vaquere:  { precio: "150", liga: "https://mpago.la/22T3kkX", agotado: false }, // Boleto fase 1: Preventa Vaquere, primeros 15 boletos. Cuando se vendan, agotado: true
   preventa: { precio: "200", liga: "" }, // Boleto fase 2: Preventa, hasta el 31 ene
   febrero:  { precio: "250", liga: "" }, // Boleto fase 3: Febrero, 1 al 28 feb
   general:  { precio: "300", liga: "" }, // Boleto fase 4: General, todo marzo hasta el ball
