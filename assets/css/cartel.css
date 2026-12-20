@@ -222,3 +222,12 @@ h3 { color: var(--p-hueso); }
 .hero > .mesas { margin-top: auto; margin-bottom: 0; flex-shrink: 0; }
 .hero .decor .f1, .hero .decor .f4 { bottom: 1% !important; }
 @media (max-width: 734px) { .hero .decor .e5 { opacity: .35; } }
+
+/* cantidad de boletos */
+.cantidad { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 0 0 22px; }
+.cantidad-label { font-family: var(--fuente); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #fff; margin-right: 6px; }
+.cantidad button { width: 48px; height: 48px; border-radius: 3px; border: 2px solid rgba(255, 255, 255, .55); background: transparent; color: #fff; font-family: var(--display); font-size: 22px; cursor: pointer; }
+.cantidad button:hover { border-color: #fff; }
+.cantidad button[aria-pressed="true"] { background: #fff; color: var(--p-azul); border-color: #fff; box-shadow: -3px 3px 0 var(--p-azul-osc); }
+.cantidad button:focus-visible { outline: 3px solid var(--p-rojo); outline-offset: 2px; }
+#boletos .chico + .chico { margin-top: 6px; }

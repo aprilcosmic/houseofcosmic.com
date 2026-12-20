@@ -20,7 +20,8 @@ var BALL = {
 var TIENDA = {
   paquete:  { precio: "",    liga: "" }, // Paquete Cosmic (boleto + playera a elegir + abanico Cosmic)
   leclair:  { precio: "",    liga: "" }, // Paquete L'éclair (boleto + playera a elegir + abanico L'éclair)
-  vaquere:  { precio: "150", liga: "https://mpago.la/22T3kkX", agotado: false }, // Boleto fase 1: Preventa Vaquere, primeros 15 boletos. Cuando se vendan, agotado: true
+  vaquere:  { precio: "150", liga: "https://mpago.la/22T3kkX", agotado: false,
+              porCantidad: { 1: "https://mpago.la/22T3kkX", 2: "https://mpago.la/28v2ioP", 3: "https://mpago.la/1FRsYMR", 4: "https://mpago.la/2Mtmyz3" } }, // Boleto fase 1: Preventa Vaquere, primeros 15 boletos. Cuando se vendan, agotado: true
   preventa: { precio: "200", liga: "" }, // Boleto fase 2: Preventa, hasta el 31 ene
   febrero:  { precio: "250", liga: "" }, // Boleto fase 3: Febrero, 1 al 28 feb
   general:  { precio: "300", liga: "" }, // Boleto fase 4: General, todo marzo hasta el ball
@@ -50,6 +51,21 @@ var TIENDA = {
       el.removeAttribute("aria-disabled");
       el.textContent = "Comprar";
     }
+  });
+
+  // Cantidad de boletos: una liga de pago por cantidad (Mercado Pago)
+  document.querySelectorAll("[data-cantidad]").forEach(function (grupo) {
+    var p = TIENDA[grupo.getAttribute("data-cantidad")];
+    var boton = document.querySelector('[data-producto="' + grupo.getAttribute("data-cantidad") + '"]');
+    if (!p || !p.porCantidad || p.agotado || !boton) { grupo.hidden = true; return; }
+    var elegir = function (b) {
+      var n = b.getAttribute("data-n");
+      grupo.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      boton.href = p.porCantidad[n];
+      boton.textContent = "Comprar " + n + (n === "1" ? " boleto" : " boletos") + (p.precio ? " · " + formato(p.precio * n) : "");
+    };
+    grupo.querySelectorAll("button").forEach(function (b) { b.addEventListener("click", function () { elegir(b); }); });
+    elegir(grupo.querySelector('button[aria-pressed="true"]') || grupo.querySelector("button"));
   });
 
   // Versiones de un producto (abanico Cosmic o L'éclair, color de playera)
