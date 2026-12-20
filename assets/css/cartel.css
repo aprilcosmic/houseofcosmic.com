@@ -1,0 +1,197 @@
+/* ==========================================================
+   PROPUESTA · Lenguaje visual de la campaña (dic 2026)
+   Toma del póster las tintas planas (rojo, azul, guinda,
+   hueso), la sombra de imprenta en los títulos, el semitono,
+   las estrellas recortadas, las bandas y las mesas del
+   desierto. El fondo es oscuro, el marco del póster.
+   Las tipografías no cambian: Anton y Geist Mono.
+   Se carga después de identidad.css; quitar este archivo
+   regresa al diseño anterior.
+   ========================================================== */
+
+:root {
+  --p-noche: #241e1c;
+  --p-noche-2: #2c2422;
+  --p-noche-3: #362d2a;
+  --p-hueso: #eadcc2;
+  --p-hueso-tenue: #b9a98f;
+  --p-rojo: #fc2e1c;
+  --p-guinda: #9f3234;
+  --p-azul: #1e56a0;
+  --p-azul-osc: #15365f;
+
+  --g-rojo: var(--p-rojo);
+  --g-azul: var(--p-azul);
+  --g-cosmic: var(--p-azul);
+  --g-tarjeta: var(--p-noche-3);
+  --brillo-escena: none;
+
+  --fondo: var(--p-noche);
+  --gris-claro: var(--p-noche-2);
+  --tinta: var(--p-hueso);
+  --tinta-clara: var(--p-hueso);
+  --gris: var(--p-hueso-tenue);
+  --gris-noche: var(--p-hueso-tenue);
+  --linea: rgba(234, 220, 194, .14);
+  --negro: var(--p-noche);
+  --enlace: #ff7a5c;
+  --enlace-noche: #ff7a5c;
+  --rojo: var(--p-rojo);
+
+  --radio: 4px;
+  --radio-chico: 3px;
+
+  --semitono: radial-gradient(rgba(255, 255, 255, .16) 1.1px, transparent 1.6px);
+  --semitono-tenue: radial-gradient(rgba(234, 220, 194, .06) 1.1px, transparent 1.6px);
+  /* sombra de imprenta del póster, hacia abajo a la izquierda */
+  --sombra-3d: -.035em .045em 0 var(--p-guinda), -.06em .075em 0 rgba(0, 0, 0, .4);
+  --sombra-caja: -5px 5px 0 rgba(0, 0, 0, .4);
+}
+
+/* ---------- Base ---------- */
+body { background: var(--p-noche); background-image: none; color: var(--p-hueso); }
+::selection { background: var(--p-rojo); color: #fff; }
+a, .mas { color: var(--enlace); }
+.lead, .chico { color: var(--p-hueso-tenue); }
+
+/* ---------- Títulos: rojo plano con sombra de imprenta ---------- */
+h1, h2 { color: var(--p-rojo); text-shadow: var(--sombra-3d); }
+h3 { color: var(--p-hueso); }
+.bloque > .contenedor > h2, .seccion > .contenedor > h2, .carrusel-cabeza h2, .faq-grupo h2,
+.seccion-gris .bloque > .contenedor > h2, .seccion-gris > .contenedor > h2, .seccion-gris .carrusel-cabeza h2 {
+  display: inline-block; background: none; box-shadow: none; transform: none; padding: 0; color: var(--p-rojo);
+}
+.declaracion .ligera { opacity: 1; color: var(--p-hueso); text-shadow: none; }
+.declaracion strong { color: var(--p-rojo); }
+
+/* etiquetas: listón rojo plano */
+.persona-rol, .ficha-rol, .fase-num, .paquete-casa, .anio, .cat-tipo, .casa-rol { background: var(--p-rojo); box-shadow: none; }
+
+/* ---------- Secciones ---------- */
+.seccion-gris { background: var(--p-noche-2); background-image: var(--semitono-tenue); background-size: 7px 7px; }
+.seccion-negra, .cabecera-negra, .hero { background: var(--p-noche); background-image: none; }
+.seccion-negra .lead, .seccion-negra .chico, .cabecera-negra .lead { color: var(--p-hueso-tenue); }
+.seccion-negra a { color: var(--enlace); }
+.cabecera-negra + .seccion-negra, .cabecera-negra + .bloque { background-image: none; }
+/* colaboradores: azul profundo, para que lo blanco se lea */
+#colaboradores { background: var(--p-azul-osc) !important; }
+/* aparta tu lugar: el azul del póster con semitono */
+.cierre { background: var(--p-azul) !important; background-image: var(--semitono) !important; background-size: 7px 7px !important; }
+.cierre h2, .cierre .declaracion, .cierre .declaracion strong { color: #fff !important; text-shadow: -.035em .045em 0 var(--p-azul-osc); }
+.cierre p, .cierre .lead { color: #fff !important; }
+.cierre .boton { background: var(--p-rojo); color: #fff; box-shadow: -4px 4px 0 var(--p-guinda); }
+/* dudas: una banda con filo, no un bloque suelto */
+.dudas { border-top: 2px solid var(--linea); border-bottom: 2px solid var(--linea); }
+
+/* ---------- Tarjetas: noche con filo y sombra corrida ---------- */
+.tile, .seccion-gris .tile, .persona, .seccion-gris .persona, .fase, .producto, .seccion-gris .producto,
+.historia li, .reglas li, .idea, .ficha, .seccion-negra .ficha, .casa, .seccion-negra .casa, .cat-pausa,
+.seccion-gris .fase, .seccion-gris .historia li, .seccion-gris .reglas li {
+  background: var(--p-noche-3) !important; border: 2px solid rgba(234, 220, 194, .16); border-radius: 4px; color: var(--p-hueso);
+  box-shadow: var(--sombra-caja);
+}
+.reglas strong, .fase h3, .producto h3, .datos dt, .precio, .faq summary { color: var(--p-hueso); }
+.fase .precio { background: none; -webkit-text-fill-color: var(--p-rojo); color: var(--p-rojo); text-shadow: -.03em .04em 0 var(--p-guinda); }
+.tile .tile-titulo { color: var(--p-rojo); }
+.tile-grande, .tile-medio { color: var(--p-hueso); }
+.tile-oscuro { background: var(--p-azul) !important; background-image: var(--semitono) !important; background-size: 7px 7px !important; border-color: transparent; }
+.tile-oscuro .tile-titulo, .tile-oscuro .chico, .tile-oscuro p { color: #fff !important; }
+.tile-color { -webkit-text-fill-color: #fff; background: none; }
+
+/* personas */
+.persona::before { background: var(--p-azul) !important; opacity: .35; }
+.talento .persona:nth-child(2)::before, .integrantes .persona:nth-child(2n)::before { background: var(--p-rojo) !important; }
+.persona h3 { background: var(--p-azul); color: #fff; }
+.retrato, .trio a.retrato, .seccion-gris .trio a.retrato { box-shadow: 0 0 0 4px var(--p-hueso), -6px 8px 0 4px rgba(0, 0, 0, .35); }
+.trio .burbuja-misterio, .monograma, .ficha-revelar .ficha-foto { background: var(--p-azul) !important; background-image: var(--semitono) !important; background-size: 7px 7px !important; color: #fff; }
+
+/* categorías: cartas alternadas azul y rojo, con trama */
+.cat, .cat:nth-child(odd), .cat:nth-child(even) { border: 0; border-radius: 4px; box-shadow: var(--sombra-caja); color: #fff; }
+.cat:nth-child(odd) { background: var(--p-azul); background-image: var(--semitono); background-size: 7px 7px; }
+.cat:nth-child(even) { background: var(--p-rojo); background-image: var(--semitono); background-size: 7px 7px; }
+.cat h3, .cat-orden { color: #fff; text-shadow: -.035em .045em 0 rgba(0, 0, 0, .35); }
+.cat .cat-desc { color: rgba(255, 255, 255, .92); }
+.cat .cat-tipo { background: var(--p-hueso); color: var(--p-noche) !important; }
+.cat-pausa h3 { color: var(--p-hueso); text-shadow: none; }
+.cat-pausa .cat-desc { color: var(--p-hueso-tenue); }
+.cat-fila .cat-ficha, .cat-fila.c1 .cat-ficha, .cat-fila.c3 .cat-ficha, .cat-fila.c5 .cat-ficha, .cat-fila.c7 .cat-ficha { background: var(--p-azul) !important; background-image: var(--semitono) !important; background-size: 7px 7px !important; }
+.cat-fila.c2 .cat-ficha, .cat-fila.c4 .cat-ficha, .cat-fila.c6 .cat-ficha, .cat-fila.c8 .cat-ficha { background: var(--p-rojo) !important; background-image: var(--semitono) !important; background-size: 7px 7px !important; }
+.cat-ficha, .cat-ficha .num, .cat-ficha p { color: #fff !important; }
+.consejo { background: var(--p-noche-3); border-left: 4px solid var(--p-rojo); color: var(--p-hueso); }
+
+/* ---------- Botones: tinta plana con sombra corrida ---------- */
+.boton { background: var(--p-rojo); color: #fff; border-radius: 3px; box-shadow: -4px 4px 0 var(--p-guinda); }
+.boton:hover { background: var(--p-azul); box-shadow: -4px 4px 0 var(--p-azul-osc); transform: translate(2px, -2px); }
+.boton[aria-disabled="true"], .seccion-negra .boton[aria-disabled="true"] { background: var(--p-noche-2); color: var(--p-hueso-tenue); box-shadow: none; border: 1px solid var(--linea); }
+.variantes button { color: var(--p-hueso); border-color: var(--linea); }
+.variantes button[aria-pressed="true"] { background: var(--p-rojo); color: #fff; }
+
+/* ---------- Cápsula: noche con filo ---------- */
+.dock { background: rgba(36, 30, 28, .92); border: 2px solid rgba(234, 220, 194, .18); box-shadow: -4px 4px 0 rgba(0, 0, 0, .45); }
+.dock::before { display: none; }
+.dock-logo { background: var(--p-azul); color: #fff; }
+.dock-links a { color: var(--p-hueso); }
+.dock-links a:hover { color: #fff; background: rgba(234, 220, 194, .08); }
+.dock-links a[aria-current="page"] { background: var(--p-azul); color: #fff; }
+.dock-reloj { color: var(--p-hueso-tenue); }
+.dock-reloj b { color: var(--p-hueso); }
+.dock-comprar { background: var(--p-rojo); color: #fff; }
+.dock-comprar:hover, .dock-comprar[aria-current="page"] { background: var(--p-guinda); color: #fff; }
+
+/* ---------- Estrellas: recortes planos ---------- */
+.c-rojo { background: var(--p-rojo); }
+.c-azul { background: var(--p-azul); }
+.c-cosmic { background: var(--p-hueso); }
+.c-tenue { opacity: .4; }
+
+/* ---------- Portada ---------- */
+.hero { padding-bottom: 0; }
+.hero::before { display: none; }
+.cartel .hero-presenta { background: none; color: var(--p-hueso); padding: 0; margin: 0 0 10px; }
+.cartel .hero-titulo {
+  background: none; -webkit-background-clip: border-box; background-clip: border-box; filter: none;
+  color: var(--p-rojo); -webkit-text-fill-color: var(--p-rojo); text-shadow: var(--sombra-3d);
+  font-size: clamp(64px, 13.5vw, 200px); line-height: .88; margin: 0;
+}
+.barra-azul { display: none; }
+.banda {
+  display: flex; align-items: center; justify-content: center; gap: .6em; width: fit-content; margin: 30px auto 0;
+  font-family: var(--display); text-transform: uppercase; color: #fff; background: var(--p-rojo);
+  font-size: clamp(26px, 3.6vw, 46px); line-height: 1; padding: .2em .9em .14em; letter-spacing: .03em;
+}
+.banda::before, .banda::after { content: ""; width: .8em; aspect-ratio: 100 / 95; background: #fff; -webkit-mask: var(--m-estrella) center / contain no-repeat; mask: var(--m-estrella) center / contain no-repeat; }
+.banda-ciudad { margin-top: 0; background: var(--p-guinda); font-family: var(--fuente); font-weight: 600; font-size: clamp(11px, 1.3vw, 15px); letter-spacing: .12em; padding: .7em 1.6em; }
+.banda-ciudad::before, .banda-ciudad::after { display: none; }
+.hero .reloj { margin: 40px 0 0; }
+.reloj-num { color: var(--p-hueso); }
+.reloj-label { color: var(--p-hueso-tenue); }
+/* mesas del desierto al pie de la portada */
+.mesas { position: relative; z-index: 1; display: block; width: 100vw; margin: clamp(40px, 6vw, 72px) 0 0 calc(50% - 50vw); height: clamp(60px, 9vw, 130px); }
+
+/* ---------- Tienda ---------- */
+.paquete { background: var(--p-azul); background-image: var(--semitono); background-size: 7px 7px; border: 0; box-shadow: var(--sombra-caja); }
+.paquete-leclair { background-color: var(--p-rojo); }
+.paquete::after, .paquete-leclair::after { display: none; }
+.paquete h2, .paquete h3 { color: #fff; text-shadow: -.035em .045em 0 rgba(0, 0, 0, .35); }
+.paquete, .paquete p, .paquete li, .paquete small, .paquete .precio, .paquete .mxn { color: #fff !important; -webkit-text-fill-color: #fff; }
+.paquete .boton[aria-disabled="true"] { color: #fff !important; -webkit-text-fill-color: #fff; background: rgba(0, 0, 0, .28); border-color: transparent; }
+.producto-foto, .producto-foto.con-foto, .seccion-gris .producto-foto, .seccion-gris .producto-foto.con-foto { background: #dccaa9; color: var(--p-noche); }
+.pasos li::before { background: var(--p-azul); }
+
+/* preguntas */
+.faq { border-color: var(--linea); }
+.faq summary::after { color: var(--p-rojo); }
+
+/* casa: pósters */
+.poster { box-shadow: var(--sombra-caja); }
+.poster-pronto { background: var(--p-azul); background-image: var(--semitono); background-size: 7px 7px; }
+.historia li.actual { background: var(--p-noche-3) !important; border-color: var(--p-rojo); }
+
+/* franja final: el listón rojo */
+.franja { background: var(--p-rojo); }
+.franja .sep { color: #fff; opacity: 1; }
+
+/* pie: el marco del póster */
+.pie { background: #1b1615 !important; background-image: none !important; color: var(--p-hueso-tenue); }
+.pie a { color: var(--p-hueso); }
+.pie-col h4 { color: #fff; }
