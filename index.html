@@ -27,17 +27,8 @@
 <body>
   <nav class="dock" aria-label="Secciones">
     <a class="dock-logo" href="index.html" aria-label="House of Cosmic, inicio">HoC</a>
-    <div class="dock-links" id="dock-links">
-      <a href="el-ball.html">El ball</a>
-      <a href="casas.html">Casas</a>
-      <a href="categorias.html">Categorías</a>
-      <a href="talento.html">Talento</a>
-      <a href="preguntas.html">Preguntas</a>
-      <a href="house-of-cosmic.html">La casa</a>
-    </div>
-    <span class="dock-reloj" data-mini-reloj aria-hidden="true"></span>
-    <a class="dock-comprar" href="tienda.html">Comprar</a>
-    <button class="dock-menu" type="button" aria-label="Menú" aria-expanded="false" aria-controls="dock-links"><span></span><span></span></button>
+    <!-- revelar:inicio-barra --><span class="dock-reloj" data-mini-reloj aria-hidden="true"></span>
+    <a class="dock-comprar" href="#boletos">Comprar</a><!-- /revelar -->
   </nav>
 
   <main>
@@ -69,168 +60,79 @@
       </svg>
     </section>
 
-    <section class="seccion centrado">
+<!-- revelar:inicio-secciones -->
+    <section class="seccion" id="casas">
       <div class="contenedor">
-        <h2 class="declaracion"><span class="ligera">Hay lugares que heredamos.</span><br><strong>Hoy los reclamamos.</strong></h2>
-        <p class="lead">Un ball de desierto y mito vaquero, uno de los símbolos más rígidos del norte. Lo vestimos, lo montamos, lo bailamos y lo maquillamos desde un cuerpo queer. El viejo oeste conoce el cosmos queer.</p>
-        <p><a class="mas" href="el-ball.html">Conoce el concepto</a></p>
-      </div>
-    </section>
-
-    <section class="seccion">
-      <div class="contenedor">
-        <h2>Lo esencial.</h2>
-        <div class="bento">
-          <div class="tile tile-4 tile-oscuro tile-ancho-movil">
-            <p class="tile-titulo">Cuándo</p>
-            <div>
-              <p class="tile-grande tile-color" data-fecha="corta">20 de marzo</p>
-              <p class="chico">Sábado, 2027.</p>
-            </div>
+        <h2>Tres casas.</h2>
+        <p class="lead" style="margin-top:14px">En ballroom, una casa es una familia elegida. Este ball lo organizan tres colectivos juntos, y eso ya es parte del mensaje.</p>
+        <div class="casas-lanz">
+          <div class="tile">
+            <p class="tile-titulo">Casa anfitriona</p>
+            <p class="tile-medio">House of Cosmic</p>
+            <p class="chico">La casa pionera del ballroom en Sonora. Clases de vogue desde 2019 y balls desde 2023.</p>
+            <p class="chico"><a class="mas" href="https://www.instagram.com/houseofcosmic/">@houseofcosmic</a></p>
           </div>
-          <div class="tile tile-2">
-            <p class="tile-titulo">Edad</p>
-            <div><p class="tile-grande">18+</p><p class="chico">Solo mayores de edad.</p></div>
+          <div class="tile">
+            <p class="tile-titulo">Coorganiza</p>
+            <p class="tile-medio">House of L'éclair</p>
+            <p class="chico">Ganaron 5 de los 7 trofeos de nuestro ball anterior y son el rostro de esta campaña.</p>
+            <p class="chico"><a class="mas" href="https://www.instagram.com/coven_leclair/">@coven_leclair</a></p>
           </div>
-          <div class="tile tile-2">
-            <p class="tile-titulo">Dónde</p>
-            <div><p class="tile-medio">Ciudad Obregón</p><p class="chico">Sede por revelar.</p></div>
-          </div>
-          <div class="tile tile-2">
-            <p class="tile-titulo">Categorías</p>
-            <div><p class="tile-grande">8</p><p class="chico">Camina las que quieras.</p></div>
-          </div>
-          <div class="tile tile-2">
-            <p class="tile-titulo">Casas</p>
-            <div><p class="tile-grande">3</p><p class="chico">Organizan juntas.</p></div>
-          </div>
-          <div class="tile tile-3 tile-ancho-movil">
-            <p class="tile-titulo">Vestuario</p>
-            <p class="tile-medio">Rodeo, desierto y cielo nocturno.</p>
-          </div>
-          <div class="tile tile-3 tile-ancho-movil">
-            <p class="tile-titulo">Tu compra</p>
-            <div><p class="tile-medio">Pagas en línea. Recoges en el ball.</p><p class="chico"><a class="mas" href="tienda.html#como-funciona">Cómo funciona</a></p></div>
+          <div class="tile">
+            <p class="tile-titulo">Coorganiza</p>
+            <p class="tile-medio">Ballroom Navojoa</p>
+            <p class="chico">Nacieron después de vivir nuestro Super Graphic Ultra Mega Ball, y desde entonces llevan los balls a Navojoa.</p>
+            <p class="chico"><a class="mas" href="https://www.instagram.com/ballroomnavojoa/">@ballroomnavojoa</a></p>
           </div>
         </div>
       </div>
     </section>
 
-
-    <section class="seccion seccion-gris">
-      <div class="contenedor carrusel-cabeza" data-carrusel="carrusel-cats">
-        <div>
-          <h2>Ocho categorías.</h2>
-          <p class="lead">En el orden en que se caminan. OTA quiere decir "Open To All": abierta a cualquiera.</p>
-        </div>
-        <div class="carrusel-flechas">
-          <button type="button" data-dir="-1" aria-label="Anterior">‹</button>
-          <button type="button" data-dir="1" aria-label="Siguiente">›</button>
-        </div>
-      </div>
-      <ol class="carrusel" id="carrusel-cats">
-        <li class="cat"><div><p class="cat-orden">1</p><h3>Rodeo Superstar</h3></div><div><p class="cat-tipo">Fashion Killah</p><p class="cat-desc">La moda como declaración: un look que detiene la sala.</p></div></li>
-        <li class="cat"><div><p class="cat-orden">2</p><h3>Faces Hold 'Em</h3></div><div><p class="cat-tipo">Face OTA</p><p class="cat-desc">Aquí no se camina el outfit, se camina la cara.</p></div></li>
-        <li class="cat"><div><p class="cat-orden">3</p><h3>Estampida</h3></div><div><p class="cat-tipo">Runway as a House</p><p class="cat-desc">La casa camina junta, como un solo cuerpo.</p></div></li>
-        <li class="cat"><div><p class="cat-orden">4</p><h3>Vaquerobia</h3></div><div><p class="cat-tipo">Cowboy/Cowgirl Realness</p><p class="cat-desc">El vaquero con un twist queer, cósmico y glamuroso.</p></div></li>
-        <li class="cat"><div><p class="cat-orden">5</p><h3>Semental/Caballona</h3></div><div><p class="cat-tipo">Sex Siren</p><p class="cat-desc">Seducción y actitud sin decir una palabra.</p></div></li>
-        <li class="cat cat-pausa"><div><h3>Intermedio</h3><p class="cat-desc">20 minutos</p></div></li>
-        <li class="cat"><div><p class="cat-orden">6</p><h3>Payase de Rodeo</h3></div><div><p class="cat-tipo">Bizarre</p><p class="cat-desc">Lo raro, lo exagerado, lo que no cabe en otra categoría.</p></div></li>
-        <li class="cat"><div><p class="cat-orden">7</p><h3>Potra Bailarina</h3></div><div><p class="cat-tipo">Vogue Femme OTA</p><p class="cat-desc">Manos, giros, caídas y pasarela en el piso.</p></div></li>
-        <li class="cat"><div><p class="cat-orden">8</p><h3>Queen of the Rodeo</h3></div><div><p class="cat-tipo">Drag Lipsync</p><p class="cat-desc">Con registro previo, los lugares son limitados.</p></div></li>
-      </ol>
-      <div class="contenedor"><p><a class="mas" href="categorias.html">Qué pide cada categoría</a></p></div>
-    </section>
-
-    <section class="seccion">
-      <div class="contenedor">
-        <h2>Quién hace la noche.</h2>
-        <div class="talento talento-inicio">
-<!-- revelar:inicio-jueces -->
-          <div class="persona persona-jueces">
-            <div class="trio">
-              <div class="retrato burbuja-misterio" aria-hidden="true">?</div>
-              <a class="retrato" href="talento.html#kaia"><img src="assets/img/personas/kaia-cara.jpg" alt="Kaia L'éclair" loading="lazy" width="480" height="480"></a>
-              <div class="retrato burbuja-misterio" aria-hidden="true">?</div>
-            </div>
-            <p class="persona-rol">Jueces</p>
-            <h3><a href="talento.html#kaia">Kaia L'éclair</a></h3>
-            <p>Y dos personas más en el panel, muy pronto.</p>
-          </div>
-          <!-- /revelar -->
-          <div class="persona">
-            <div class="retrato"><img src="assets/img/personas/santaeliza.jpg" alt="Rafa Santeliz" loading="lazy" width="480" height="480"></div>
-            <p class="persona-rol">Host de la alfombra</p>
-            <h3><a href="https://www.instagram.com/la.santaeliza/" target="_blank" rel="noopener">Rafa Santeliz</a></h3>
-            <p>En drag es La Santaeliza. Te recibe en la alfombra.</p>
-          </div>
-          <div class="persona">
-            <div class="retrato"><img src="assets/img/personas/queenmi.jpg" alt="Queenmi Grant Cosmic" loading="lazy" width="480" height="480"></div>
-            <p class="persona-rol">MC</p>
-            <h3>Queenmi Grant Cosmic</h3>
-            <p>La voz que llama cada categoría.</p>
-          </div>
-          <div class="persona">
-            <div class="retrato"><img src="assets/img/personas/april.jpg" alt="April Cosmic" loading="lazy" width="480" height="480"></div>
-            <p class="persona-rol">DJ</p>
-            <h3><a class="nombre" href="https://aprilcosmic.com">April Cosmic</a></h3>
-            <p>House, disco y funk toda la noche.</p>
-          </div>
-        </div>
-        <p class="centrado" style="margin-top:40px"><a class="boton" href="talento.html">Conoce al talento</a></p>
-      </div>
-    </section>
-
-    <section class="seccion seccion-negra centrado cierre">
+    <section class="seccion seccion-negra centrado cierre" id="boletos">
       <div class="decor" aria-hidden="true">
-        <i class="e5" style="width:260px;right:-60px;top:-50px;--r:16deg;background:linear-gradient(140deg,rgba(255,255,255,.35),rgba(255,255,255,0))"></i>
-        <i class="f2" style="width:340px;left:-60px;bottom:-40px;--r:-8deg;background:linear-gradient(120deg,rgba(255,255,255,0),rgba(255,255,255,.3))"></i>
+        <i class="e5 c-cosmic c-tenue" style="width:260px;right:-60px;top:-40px;--r:14deg"></i>
+        <i class="f1 c-cosmic c-tenue" style="width:320px;left:-40px;bottom:10px;--r:4deg"></i>
       </div>
       <div class="contenedor">
-        <h2 class="declaracion">Aparta tu lugar.</h2>
-        <p class="lead">Boletos por fase, merch sobre pedido y dos paquetes, Cosmic y L'éclair, con boleto, playera y abanico.</p>
-        <p><a class="boton" href="tienda.html">Ir a la tienda</a></p>
+        <p class="fase-num">Fase 1</p>
+        <h2 class="declaracion">Preventa Vaquere.</h2>
+        <p class="lead">Solo 15 boletos. Cuando se acaben, se acaban.</p>
+        <p class="precio precio-lanz"><span data-precio="vaquere">Muy pronto</span> <small class="mxn">MXN</small></p>
+        <p><a class="boton" href="#" aria-disabled="true" data-producto="vaquere">Próximamente</a></p>
+        <p class="chico">Tu boleto es tu acceso. Evento solo para mayores de 18 años.</p>
       </div>
     </section>
 
-    <section class="seccion centrado dudas">
+    <section class="seccion" id="como-funciona">
       <div class="contenedor">
-        <h2>¿Tienes dudas?</h2>
-        <p class="lead">Qué es un ball, cómo vestirte, cómo participar y cómo funciona tu compra.</p>
-        <p><a class="mas" href="preguntas.html">Ver preguntas frecuentes</a></p>
+        <h2>Cómo funciona tu compra.</h2>
+        <ol class="pasos">
+          <li><strong>Pagas en línea.</strong><span>Te pedimos tu nombre, correo y teléfono.</span></li>
+          <li><strong>Te llega tu comprobante.</strong><span>Ese correo es tu reserva. Guárdalo.</span></li>
+          <li><strong>Das tu nombre en la entrada.</strong><span>No necesitas imprimir nada.</span></li>
+        </ol>
+        <dl class="datos" style="margin-top:56px">
+          <div><dt>Métodos de pago</dt><dd>Tarjeta de crédito o débito y efectivo en OXXO.</dd></div>
+          <div><dt>Reembolsos</dt><dd>No hay reembolsos una vez procesada la compra, pero puedes transferir tu boleto a otra persona.</dd></div>
+          <div><dt>Sede y horario</dt><dd>Se anuncian muy pronto.</dd></div>
+          <div><dt>Dudas</dt><dd><a href="mailto:info@houseofcosmic.com">info@houseofcosmic.com</a> · <a href="https://www.instagram.com/houseofcosmic/">Instagram</a></dd></div>
+        </dl>
       </div>
     </section>
-    <section class="seccion seccion-negra centrado" id="colaboradores">
-      <div class="contenedor">
-        <p class="lead">Hecho posible gracias al apoyo de:</p>
-        <ul class="colaboradores">
-          <li><a href="https://www.instagram.com/jaimesalas_socialphoto/" target="_blank" rel="noopener"><img src="assets/img/colaboradores/jaime-salas.webp" alt="Jaime Salas Social Photo" width="600" height="379" loading="lazy"></a></li>
-          <li><a href="https://www.instagram.com/dragart99/" target="_blank" rel="noopener"><img src="assets/img/colaboradores/drag-art.webp" alt="Drag Art" width="540" height="600" loading="lazy"></a></li>
-          <li><a href="https://www.viajessonotur.com/" target="_blank" rel="noopener"><img src="assets/img/colaboradores/viajes-sonotur.webp" alt="Viajes Sonotur, tu agente de viajes personal" width="700" height="223" loading="lazy"></a></li>
-        </ul>
-        <p><a class="mas" href="talento.html#colaboradores">Ver colaboradores</a></p>
-      </div>
-    </section>
+<!-- /revelar -->
   </main>
 
   <div class="franja"><span data-fecha="larga">Sábado 20 de marzo de 2027</span><span class="sep">★</span>+18<span class="sep">★</span>Ciudad Obregón, Sonora<span class="sep">★</span>houseofcosmic.com</div>
   <footer class="pie">
     <div class="contenedor">
-      <div class="pie-col">
-        <a class="pie-logo" href="house-of-cosmic.html" aria-label="House of Cosmic"><img src="assets/img/logo-house-of-cosmic.webp" alt="Cosmic, logo de House of Cosmic" width="600" height="294" loading="lazy"></a>
+<!-- revelar:inicio-pie -->      <div class="pie-col">
+        <span class="pie-logo"><img src="assets/img/logo-house-of-cosmic.webp" alt="Cosmic, logo de House of Cosmic" width="600" height="294" loading="lazy"></span>
         <div>
-          <h4>El ball</h4>
-          <ul><li><a href="el-ball.html">El concepto</a></li><li><a href="categorias.html">Categorías</a></li><li><a href="talento.html">Talento</a></li><li><a href="casas.html">Casas</a></li></ul>
-        </div>
-        <div>
-          <h4>Asistir</h4>
-          <ul><li><a href="tienda.html">Boletos y merch</a></li><li><a href="tienda.html#como-funciona">Cómo funciona la compra</a></li><li><a href="preguntas.html">Preguntas frecuentes</a></li></ul>
-        </div>
-        <div>
-          <h4>House of Cosmic</h4>
-          <ul><li><a href="house-of-cosmic.html">La casa</a></li><li><a href="https://www.instagram.com/houseofcosmic/">Instagram</a></li><li><a href="mailto:info@houseofcosmic.com">info@houseofcosmic.com</a></li><li><a href="tel:+526441330432">644 133 0432</a></li></ul>
+          <h4>Contacto</h4>
+          <ul><li><a href="https://www.instagram.com/houseofcosmic/">Instagram</a></li><li><a href="mailto:info@houseofcosmic.com">info@houseofcosmic.com</a></li><li><a href="tel:+526441330432">644 133 0432</a></li></ul>
         </div>
       </div>
+<!-- /revelar -->
       <div class="pie-legal">
         <p>Un evento de House of Cosmic. Una producción de <a href="https://cosmomateria.com">CosmoMateria</a>.</p>
         <p>Ciudad Obregón, Sonora, México</p>

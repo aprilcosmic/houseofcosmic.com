@@ -46,7 +46,10 @@ def generar():
             usados.add(nombre)
             return bloque.read_text(encoding="utf-8")
 
-        html = MARCA.sub(cambiar, html)
+        # un bloque interno puede traer sus propias marcas (por ejemplo, las juezas
+        # dentro de las secciones de la portada): se repite hasta que no quede ninguna
+        while MARCA.search(html):
+            html = MARCA.sub(cambiar, html)
         # rutas: las páginas internas viven un nivel abajo
         html = re.sub(r'((?:src|href)=")assets/', r"\1../assets/", html)
         html = html.replace(

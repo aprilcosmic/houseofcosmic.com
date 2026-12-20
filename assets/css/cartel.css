@@ -201,3 +201,18 @@ h3 { color: var(--p-hueso); }
 /* en la portada las estrellas van sobre el monte y debajo del texto */
 .hero .decor { z-index: 1 !important; }
 .hero > :not(.decor):not(.mesas):not(.cielo) { position: relative; z-index: 2; }
+
+/* ---------- Lanzamiento: casas y boleto en la portada ---------- */
+.casas-lanz { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+.casas-lanz .tile { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.casas-lanz .tile-medio { margin: 18px 0 4px; }
+@media (max-width: 734px) { .casas-lanz { grid-template-columns: 1fr; } }
+#boletos .fase-num { background: var(--p-rojo); color: #fff !important; }
+#boletos .precio-lanz { font-family: var(--display); font-size: clamp(64px, 10vw, 120px); line-height: 1; margin: 18px 0 22px; color: #fff; text-shadow: -.035em .045em 0 var(--p-azul-osc); }
+#boletos .precio-lanz .mxn { font-family: var(--fuente); font-size: 16px; text-shadow: none; }
+#boletos .boton { font-size: 22px; padding: 15px 34px 13px; }
+#boletos .boton[aria-disabled="true"] { background: rgba(0, 0, 0, .3); color: #fff; border-color: transparent; }
+#boletos .chico { margin-top: 22px; }
+#boletos .fase-num { display: table; margin: 0 auto 18px; }
+#boletos .precio-lanz .mxn { color: #fff; opacity: .8; }
+#boletos .decor i.c-tenue { opacity: .3; }
