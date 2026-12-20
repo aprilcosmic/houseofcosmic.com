@@ -66,3 +66,11 @@ _Última actualización: 9 de noviembre de 2026._
 - La versión completa de cada bloque vive en `interno/_bloques/nombre.html`. Las fotos que no son públicas van en `interno/img/`.
 - Después de cualquier cambio en la raíz: `python3 herramientas/generar_interno.py`.
 - Para revelar algo: copia el contenido del bloque a la página pública en lugar de la marca, mueve sus fotos a `assets/` y vuelve a generar.
+
+## Lenguaje visual de la campaña (dic 2026)
+
+`assets/css/cartel.css` se carga después de `identidad.css` y aplica el lenguaje del póster: fondo oscuro, rojo para los títulos, azul para el monte y los bloques, estrellas siempre blancas, semitono y bandas de fecha. Mismas tipografías. Quitar el archivo regresa al diseño anterior.
+
+## Etapas de revelación
+
+En la fase 1 (teaser, 21 dic 2026) la portada pública solo muestra título, fecha, ciudad, cuenta regresiva, las tres casas y la Preventa Vaquere (15 boletos). La portada completa vive en `interno/_bloques/inicio-secciones.html`, la barra en `inicio-barra.html` y el pie en `inicio-pie.html`. Las marcas pueden ir anidadas. Cuando se agote la Vaquere, `agotado: true` en `TIENDA.vaquere` (arriba de `sitio.js`).

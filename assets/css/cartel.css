@@ -216,3 +216,9 @@ h3 { color: var(--p-hueso); }
 #boletos .fase-num { display: table; margin: 0 auto 18px; }
 #boletos .precio-lanz .mxn { color: #fff; opacity: .8; }
 #boletos .decor i.c-tenue { opacity: .3; }
+
+/* el monte siempre toca el fondo de la portada: nada asoma debajo */
+.hero > .cartel { margin-top: auto; }
+.hero > .mesas { margin-top: auto; margin-bottom: 0; flex-shrink: 0; }
+.hero .decor .f1, .hero .decor .f4 { bottom: 1% !important; }
+@media (max-width: 734px) { .hero .decor .e5 { opacity: .35; } }
