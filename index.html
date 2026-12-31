@@ -35,8 +35,13 @@
 <body>
   <nav class="dock" aria-label="Secciones">
     <a class="dock-logo" href="index.html" aria-label="House of Cosmic, inicio">HoC</a>
-    <!-- revelar:inicio-barra --><span class="dock-reloj" data-mini-reloj aria-hidden="true"></span>
-    <a class="dock-comprar" href="#boletos">Comprar</a><!-- /revelar -->
+    <!-- revelar:inicio-barra --><div class="dock-links" id="dock-links">
+      <a href="categorias.html">Categorías</a>
+      <a href="preguntas.html">Preguntas</a>
+    </div>
+    <span class="dock-reloj" data-mini-reloj aria-hidden="true"></span>
+    <a class="dock-comprar" href="index.html#boletos">Comprar</a>
+    <button class="dock-menu" type="button" aria-label="Menú" aria-expanded="false" aria-controls="dock-links"><span></span><span></span></button><!-- /revelar -->
   </nav>
 
   <main>
@@ -96,6 +101,40 @@
       </div>
     </section>
 
+    <section class="seccion centrado" id="que-es-un-ball">
+      <div class="contenedor">
+        <h2 class="declaracion"><span class="ligera">Qué es</span><br><strong>un ball.</strong></h2>
+        <p class="lead">Una competencia de la cultura ballroom, parecida a una batalla de danza freestyle. Les participantes caminan o bailan en categorías (pasarela, vogue, realness, lipsync) frente a un panel de jueces, y las casas, que son familias elegidas, compiten por trofeos.</p>
+        <p class="lead">No necesitas conocer la escena para disfrutarlo: el público grita, aplaude y vive cada caminata. En Sonora la escena apenas está naciendo, y House of Cosmic hace balls desde 2023.</p>
+        <p><a class="mas" href="preguntas.html">Preguntas frecuentes</a></p>
+      </div>
+    </section>
+
+    <section class="seccion seccion-gris" id="categorias">
+      <div class="contenedor carrusel-cabeza" data-carrusel="carrusel-cats">
+        <div>
+          <h2>Ocho categorías.</h2>
+          <p class="lead">En el orden en que se caminan. OTA quiere decir "Open To All": abierta a cualquiera.</p>
+        </div>
+        <div class="carrusel-flechas">
+          <button type="button" data-dir="-1" aria-label="Anterior">‹</button>
+          <button type="button" data-dir="1" aria-label="Siguiente">›</button>
+        </div>
+      </div>
+      <ol class="carrusel" id="carrusel-cats">
+        <li class="cat"><div><p class="cat-orden">1</p><h3>Fashion Killah</h3></div><div><p class="cat-tipo">Rodeo Superstar</p><p class="cat-desc">La moda como declaración: un look que detiene la sala.</p></div></li>
+        <li class="cat"><div><p class="cat-orden">2</p><h3>Face OTA</h3></div><div><p class="cat-tipo">Faces Hold 'Em</p><p class="cat-desc">Aquí no se camina el outfit, se camina la cara.</p></div></li>
+        <li class="cat"><div><p class="cat-orden">3</p><h3>Runway as a House</h3></div><div><p class="cat-tipo">Estampida</p><p class="cat-desc">La casa camina junta, como un solo cuerpo.</p></div></li>
+        <li class="cat"><div><p class="cat-orden">4</p><h3>Cowboy/Cowgirl Realness</h3></div><div><p class="cat-tipo">Vaquerobia</p><p class="cat-desc">El vaquero con un twist queer, cósmico y glamuroso.</p></div></li>
+        <li class="cat"><div><p class="cat-orden">5</p><h3>Sex Siren</h3></div><div><p class="cat-tipo">Semental/Caballona</p><p class="cat-desc">Seducción y actitud sin decir una palabra.</p></div></li>
+        <li class="cat cat-pausa"><div><h3>Intermedio</h3><p class="cat-desc">20 minutos</p></div></li>
+        <li class="cat"><div><p class="cat-orden">6</p><h3>Bizarre</h3></div><div><p class="cat-tipo">Payase de Rodeo</p><p class="cat-desc">Lo raro, lo exagerado, lo que no cabe en otra categoría.</p></div></li>
+        <li class="cat"><div><p class="cat-orden">7</p><h3>Vogue Femme OTA</h3></div><div><p class="cat-tipo">Potra Bailarina</p><p class="cat-desc">Manos, giros, caídas y pasarela en el piso.</p></div></li>
+        <li class="cat"><div><p class="cat-orden">8</p><h3>Drag Lipsync</h3></div><div><p class="cat-tipo">Queen of the Rodeo</p><p class="cat-desc">Con registro previo, los lugares son limitados.</p></div></li>
+      </ol>
+      <div class="contenedor"><p><a class="mas" href="categorias.html">Qué pide cada categoría</a></p></div>
+    </section>
+
     <section class="seccion seccion-negra centrado cierre" id="boletos">
       <div class="decor" aria-hidden="true">
         <i class="e5 c-cosmic c-tenue" style="width:260px;right:-60px;top:-40px;--r:14deg"></i>
@@ -143,6 +182,10 @@
     <div class="contenedor">
 <!-- revelar:inicio-pie -->      <div class="pie-col">
         <span class="pie-logo"><img src="assets/img/logo-house-of-cosmic.webp" alt="Cosmic, logo de House of Cosmic" width="600" height="294" loading="lazy"></span>
+        <div>
+          <h4>El ball</h4>
+          <ul><li><a href="categorias.html">Categorías</a></li><li><a href="preguntas.html">Preguntas frecuentes</a></li><li><a href="index.html#boletos">Boletos</a></li></ul>
+        </div>
         <div>
           <h4>Contacto</h4>
           <ul><li><a href="https://www.instagram.com/houseofcosmic/">Instagram</a></li><li><a href="mailto:info@houseofcosmic.com">info@houseofcosmic.com</a></li><li><a href="tel:+526441330432">644 133 0432</a></li></ul>

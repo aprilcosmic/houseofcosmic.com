@@ -36,8 +36,13 @@
 <body>
   <nav class="dock" aria-label="Secciones">
     <a class="dock-logo" href="index.html" aria-label="House of Cosmic, inicio">HoC</a>
-    <!-- revelar:gracias-barra --><span class="dock-reloj" data-mini-reloj aria-hidden="true"></span>
-    <a class="dock-comprar" href="index.html#boletos">Comprar</a><!-- /revelar -->
+    <!-- revelar:gracias-barra --><div class="dock-links" id="dock-links">
+      <a href="categorias.html">Categorías</a>
+      <a href="preguntas.html">Preguntas</a>
+    </div>
+    <span class="dock-reloj" data-mini-reloj aria-hidden="true"></span>
+    <a class="dock-comprar" href="index.html#boletos">Comprar</a>
+    <button class="dock-menu" type="button" aria-label="Menú" aria-expanded="false" aria-controls="dock-links"><span></span><span></span></button><!-- /revelar -->
   </nav>
 
   <main>
@@ -59,7 +64,7 @@
           <li><strong>Revisa tu correo.</strong><span>Te llega un recibo por correo. Ese correo es tu reserva, guárdalo.</span></li>
           <li><strong>Si pagaste en OXXO.</strong><span>Tu compra se confirma cuando se acredita el pago, normalmente al día hábil siguiente.</span></li>
           <li><strong>El día del ball.</strong><span>Das tu nombre en la entrada y muestras una identificación oficial vigente. No necesitas imprimir nada.</span></li>
-<!-- revelar:gracias-pasos -->          <li><strong>Camina lo que quieras.</strong><span>Tu acceso te deja caminar todas las categorías, sin costo extra. Las anunciamos muy pronto en Instagram.</span></li><!-- /revelar -->
+<!-- revelar:gracias-pasos -->          <li><strong>Camina lo que quieras.</strong><span>Tu acceso te deja caminar todas las categorías, sin costo extra. <a href="categorias.html">Conoce las ocho categorías</a>.</span></li><!-- /revelar -->
         </ol>
         <dl class="datos" style="margin-top:64px">
           <div><dt>¿No puedes ir?</dt><!-- revelar:gracias-transferir --><dd>Puedes transferir tu boleto a otra persona. Escríbenos con su nombre.</dd><!-- /revelar --></div>
@@ -76,6 +81,10 @@
     <div class="contenedor">
 <!-- revelar:gracias-pie -->      <div class="pie-col">
         <span class="pie-logo"><img src="assets/img/logo-house-of-cosmic.webp" alt="Cosmic, logo de House of Cosmic" width="600" height="294" loading="lazy"></span>
+        <div>
+          <h4>El ball</h4>
+          <ul><li><a href="categorias.html">Categorías</a></li><li><a href="preguntas.html">Preguntas frecuentes</a></li><li><a href="index.html#boletos">Boletos</a></li></ul>
+        </div>
         <div>
           <h4>Contacto</h4>
           <ul><li><a href="https://www.instagram.com/houseofcosmic/">Instagram</a></li><li><a href="mailto:info@houseofcosmic.com">info@houseofcosmic.com</a></li><li><a href="tel:+526441330432">644 133 0432</a></li></ul>
